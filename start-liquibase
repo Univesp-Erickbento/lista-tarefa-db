@@ -1,0 +1,15 @@
+docker run --rm \
+  --network host \
+  -v "$PWD/lista-tarefas-changelog":/liquibase/changelog \
+  liquibase/liquibase:4.25.1 \
+  --changelog-file=db.changelog-master.xml \
+  --url="jdbc:postgresql://localhost:5432/postgres-tasklist-db" \
+  --username="postgres" \
+  --password="sacadura10" \
+  update
+  
+  
+  
+  
+  
+  docker compose -f docker-composer.yml up -d

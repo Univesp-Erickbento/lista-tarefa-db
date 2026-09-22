@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <!--
+        Changelog master do projeto "Lista de Tarefas".
+        Cada novo changeset (alteração futura de schema) deve virar um novo
+        arquivo dentro de changesets/, referenciado aqui como um <include>
+        adicional, na ORDEM em que devem ser aplicados. Nunca edite um
+        arquivo de changeset já aplicado em produção - crie um novo.
+    -->
+
+    <include file="changesets/db.changelog-lista-tarefas.sql" relativeToChangelogFile="true"/>
+    <include file="changesets/002-task-history-fk-ajuste.sql" relativeToChangelogFile="true"/>
+
+</databaseChangeLog>
