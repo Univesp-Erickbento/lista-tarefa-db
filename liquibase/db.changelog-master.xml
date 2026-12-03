@@ -13,7 +13,19 @@
         arquivo de changeset já aplicado em produção - crie um novo.
     -->
 
+    <!-- 1. Cria o schema base: famílias, usuários, tarefas e tabelas auxiliares. -->
     <include file="changesets/db.changelog-lista-tarefas.sql" relativeToChangelogFile="true"/>
+
+    <!-- 2. Adiciona famílias principais/ramificadas e vincula os membros. -->
+    <include file="changesets/005-familias-e-ramos.sql" relativeToChangelogFile="true"/>
+
+    <!-- 3. Adiciona código/updated_at e o histórico dos parâmetros dos templates. -->
+    <include file="changesets/006-task-template-parametros-historico.sql" relativeToChangelogFile="true"/>
+
+    <!-- 4. Preserva o histórico quando uma tarefa é excluída. -->
     <include file="changesets/002-task-history-fk-ajuste.sql" relativeToChangelogFile="true"/>
+
+    <!-- 5. Cria a tabela usada pelos fluxos de redefinição/definição de senha. -->
+    <include file="changesets/004-password-reset-tokens.sql" relativeToChangelogFile="true"/>
 
 </databaseChangeLog>
